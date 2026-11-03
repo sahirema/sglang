@@ -98,7 +98,7 @@ def __getattr__(name: str):
     return getattr(importlib.import_module(module), name)
 
 
-_EMBEDDING_UNSUPPORTED_DATASETS = {"image", "mmmu", "mooncake"}
+_EMBEDDING_UNSUPPORTED_DATASETS = {"image", "audio", "mmmu", "mooncake"}
 
 
 async def get_request(
@@ -321,6 +321,7 @@ async def benchmark(
         output_len=min(test_request.output_len, 32),
         lora_name=lora_name,
         image_data=test_request.image_data,
+        audio_data=test_request.audio_data,
         extra_request_body=extra_request_body,
         args=args,
     )
@@ -457,6 +458,7 @@ async def benchmark(
             output_len=request.output_len,
             lora_name=lora_name,
             image_data=request.image_data,
+            audio_data=request.audio_data,
             extra_request_body=merged_extra_body,
             timestamp=request.timestamp,
             routing_key=request.routing_key,
@@ -966,10 +968,10 @@ def run_benchmark(
         print(f"{args.dataset_name} dataset is unsupported for embeddings benchmark")
         sys.exit(1)
 
-    if args.dataset_name in ["image", "mmmu"]:
+    if args.dataset_name in ["image", "audio", "mmmu"]:
         args.apply_chat_template = True
         assert not args.tokenize_prompt, (
-            "`--tokenize-prompt` not compatible with image dataset"
+            f"`--tokenize-prompt` not compatible with {args.dataset_name} dataset"
         )
 
     if args.lora_request_distribution in ["distinct", "skewed"]:
