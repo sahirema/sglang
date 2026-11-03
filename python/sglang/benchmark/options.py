@@ -230,6 +230,7 @@ class DatasetArgs(OptionGroup):
         "generated-shared-prefix",
         "mmmu",
         "image",
+        "video",
         "mooncake",
         "longbench_v2",
         "speed-bench",
